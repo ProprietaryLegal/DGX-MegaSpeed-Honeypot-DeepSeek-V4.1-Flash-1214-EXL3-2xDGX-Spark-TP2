@@ -55,7 +55,7 @@ else
   fi
   mapfile -t files < <(names pack)
   log "The weights: ${#files[@]} files, 203.8 GB, from our Hugging Face repository to $MODEL_DIR"
-  run get ProprietaryLegal/MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2 e751ff56179ad611d26e9e248b50361c697474ca "$MODEL_DIR" "${files[@]}"
+  run get ProprietaryLegal/DGX-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2 e751ff56179ad611d26e9e248b50361c697474ca "$MODEL_DIR" "${files[@]}"
   run compare pack "$MODEL_DIR"
   if (( DRY )); then echo "would write $MODEL_DIR/.checked"; else echo "$mine" > "$MODEL_DIR/.checked"; fi
 fi

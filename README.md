@@ -1,4 +1,6 @@
-# Mega Speed Honeypot: DeepSeek-V4.1-Flash-1214 on two DGX Sparks (EXL3, TP2)
+# DGX Megaspeed Honeypot: DeepSeek-V4.1-Flash-1214 on two DGX Sparks (EXL3, TP2)
+
+![DGX Megaspeed Honeypot, DeepSeek V4.1 Flash on two DGX Sparks: it reads a 128K prompt at 5,561 tokens a second, writes 98 on code in one chat and 179.5 in eight, and has 77.2 points on SparkModelBench](docs/img/banner.png)
 
 Built by [PLI Labs](https://proprietarylegal.com/labs.html) · [proprietarylegal.com](https://proprietarylegal.com)
 
@@ -8,8 +10,8 @@ DeepSeek-V4.1-Flash-1214 served from two NVIDIA DGX Sparks. The base is
 settings, a service that lends a third machine's memory, the tests, and every result including what did not work. It holds no weights and no compiled
 code.
 
-**Mega Speed Honeypot** (`megaspeed-honeypot` on the benchmark; formerly DGX 2X AmPLIfy) is the name of our engine and settings only: the model is DeepSeek-V4.1-Flash-1214, unchanged by us, in
-[Plus-Ten's EXL3 2.8-bit weights](https://huggingface.co/Plus-Ten/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw) ([put together](weights/README.md) with six small tensors of Mia-AiLab's; [the finished folder](https://huggingface.co/ProprietaryLegal/MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2)). The form before it, on Mia-AiLab's
+**DGX Megaspeed Honeypot** (`megaspeed-honeypot` on the benchmark; formerly Mega Speed Honeypot and DGX 2X AmPLIfy; old links lead here) is the name of our engine and settings only: the model is DeepSeek-V4.1-Flash-1214, unchanged by us, in
+[Plus-Ten's EXL3 2.8-bit weights](https://huggingface.co/Plus-Ten/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw) ([put together](weights/README.md) with six small tensors of Mia-AiLab's; [the finished folder](https://huggingface.co/ProprietaryLegal/DGX-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2)). The form before it, on Mia-AiLab's
 2.9-bit weights, is commit `561f7a6b62`.
 
 **This is not the full model, and it is not the recipe's output word for word.** What differs:
@@ -55,7 +57,7 @@ place are two repeats more than 10 % apart: a single long read takes longer now 
 
 ## SparkModelBench
 
-**Mega Speed Honeypot.** One configuration fixed beforehand, one run that counts, two Sparks and nothing else ([Enntity/sparkmodelbench](https://github.com/Enntity/sparkmodelbench), protocol 4, low effort). Commit `2aec2bcda1` of this repository:
+**DGX Megaspeed Honeypot.** One configuration fixed beforehand, one run that counts, two Sparks and nothing else ([Enntity/sparkmodelbench](https://github.com/Enntity/sparkmodelbench), protocol 4, low effort). Commit `2aec2bcda1` of this repository:
 
 | | This build | `561f7a6b62`, this morning |
 |---|---:|---:|
@@ -146,7 +148,7 @@ container toolkit, and your user in the `docker` group. The first Spark logs in 
 the first Spark and 460 GB on the second (`--no-prepared`: 107 GB less on each). On the first Spark:
 
 ```bash
-git clone https://github.com/ProprietaryLegal/MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2 megaspeed && cd megaspeed
+git clone https://github.com/ProprietaryLegal/DGX-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2 megaspeed && cd megaspeed
 scripts/all.sh user@<second Spark>
 ```
 
