@@ -30,7 +30,7 @@ rows a round has, and rounding depends on that: a reply can come out in other wo
 
 ## Speed
 
-| | Recipe v1.5.2, as we served it first | Our build `561f7a6b62`, this morning | **This build** | Change from this morning |
+| | Recipe v1.5.2, as we served it first | Our build `561f7a6b62`, morning of December 24 | **This build** | Change from that morning |
 |---|---:|---:|---:|---:|
 | Reading a 97K-token prompt, to the first token | 39.2 s | 20.4 s | **18.2 and 25.8 s** (5,362 and 3,773 tok/s) | -10.9 % and +26.6 % |
 | Reading a 42K-token prompt | 16.5 s | 9.4 s | **8.2 s** (5,144 tok/s) | -12.7 % |
@@ -48,7 +48,7 @@ rows a round has, and rounding depends on that: a reply can come out in other wo
 being written meanwhile runs at about 17 tokens a second until the prompt is in, instead of 75 before it came, and pauses 0.7 s at the longest. Nothing changes when nobody is reading.
 Take the line out if your users write more than they read.
 
-Conditions: two DGX Sparks (GB10, 128 GB each) joined by one cable (RoCE), stock clocks, eight streams, 1M context, Plus-Ten's weights at `3953ff76` (the first two columns: Mia-AiLab's at `d6b31baf`).
+Conditions: two DGX Sparks (GB10, 128 GB each) joined by one cable (RoCE), stock clocks, eight streams, 1M context, Plus-Ten's weights at `3953ff76`, since replaced by [the same files under a new revision](weights/README.md) (the first two columns: Mia-AiLab's at `d6b31baf`).
 Temperature 1, thinking on, 700 tokens a reply, on long statute texts of 20K to 100K tokens (public law). MEASURED with [`tools/sparkbench.py`](tools/sparkbench.py); every cell of the last column comes from one start,
 one or two replies four times, the rest twice. The Engram rows came from a third machine's memory; from the Sparks' own drives a new short prompt starts about 0.03 s later and everything else is the same ([RESULTS.md](RESULTS.md)). The row
 of eight short prompts in the middle column is of a later engine with joint reading switched off. Writing speed depends on the text: these are long legal prompts at temperature 1, not the short greedy
@@ -59,7 +59,7 @@ place are two repeats more than 10 % apart: a single long read takes longer now 
 
 **DGX Megaspeed Honeypot.** One configuration fixed beforehand, one run that counts, two Sparks and nothing else ([Enntity/sparkmodelbench](https://github.com/Enntity/sparkmodelbench), protocol 4, low effort). Commit `2aec2bcda1` of this repository:
 
-| | This build | `561f7a6b62`, this morning |
+| | This build | `561f7a6b62`, morning of December 24 |
 |---|---:|---:|
 | SparkIndex, December 24, 2026 | **77.2**, [on their board](https://enntity.github.io/sparkmodelbench/?run=deepseek-v41-flash-1214-pli-labs-megaspeed-honeypot-tp2) (77.6 when it was sent) | 74.5, [on their board](https://enntity.github.io/sparkmodelbench/?run=deepseek-v41-flash-1214-pli-labs-1214-tp2) (74.9 when it was sent) |
 | Quality tasks, of 12 | 11 | 11 |
@@ -88,7 +88,7 @@ Our own check, before we took them, on the prompt-scoring texts of SparkModelBen
 **The greeting guard.** The benchmark sends its texts without the begin-of-text token; there the guard costs 0.007 nats a token (1.3152 with it, 1.3084 without). In a chat, which always starts with that token, it
 improves the score by 0.052 (1.3781 with it, 1.4300 without), and without it 22 of 36 short greetings came out broken. So it stays on, also for the benchmark, where it costs us points.
 
-**8-bit reading**, measured this morning on the recipe's weights, six public texts, 179,432 scored tokens, against the same weights read exactly: -0.0014 nats a token (error 0.0006), so no loss is shown over
+**8-bit reading**, measured on the morning of December 24 on the recipe's weights, six public texts, 179,432 scored tokens, against the same weights read exactly: -0.0014 nats a token (error 0.0006), so no loss is shown over
 all of them; on two statute texts a small one, +0.003 and +0.005. With Plus-Ten's 4-bit projections (0257) on the benchmark's short texts: 1.3070 before the change of weights, 1.3084 after, guard off in both.
 What the experts left out while writing (`EXPERT_TOPP=0.85`, on, as in the recipe) cost is not measured.
 
@@ -104,7 +104,7 @@ What the experts left out while writing (`EXPERT_TOPP=0.85`, on, as in the recip
 | Short prompts of several requests read in one program (0261) | PLI Labs | eight at once: first word of the last 2.57 -> 1.63 s, four at once 1.34 -> 1.10 |
 | A reading share of 0.8 | the recipe's setting | a 42K prompt beside a writer: first word after 10.9 to 11.1 s instead of 18.1 (on the recipe's weights, together with the reading parts above) |
 | Room for eight tasks of 200,000 tokens (`POOL_TOKENS`) | the recipe's setting | about 0.47 GiB a Spark |
-| **New this morning** | | |
+| **New on the morning of December 24** | | |
 | Up to four pieces of a prompt share one pass over the experts (0218) | PLI Labs, after BeastLlama | with 8-bit experts a 97K prompt in 26.0 to 26.2 s instead of 34.0 |
 | Exchanges beside another piece's work, each Spark mixes its own rows, CUDA attention, wider router, shared context search (0219 to 0221, 0225, 0227) | PLI Labs, after jayleaton and ashhart | with 0218, all exact: 34.0 -> 24.1 to 24.6 s; with 8-bit experts too: 21.0 to 21.1 s |
 | 8-bit experts that ask for their weights ahead (0224) | npushkarev's kernels; PLI Labs | 18.5 -> 14.6 ms a layer |
@@ -123,7 +123,7 @@ What the experts left out while writing (`EXPERT_TOPP=0.85`, on, as in the recip
 | `NCCL_MAX_NCHANNELS=8` | a setting | about 1 to 2 % on a long prompt |
 | Prepared weights read by several threads (0212, 0213) | PLI Labs, after micachi's idea | 99 GiB a Spark in 8 and 21 s instead of 76 and 88. With v1.6.1's kept checksums a start takes about 1.5 to 2 minutes instead of 5 |
 
-Every test, with its verdict: **[RESULTS.md](RESULTS.md)** (December 23), **[RESULTS-2026-12-24.md](RESULTS-2026-12-24.md)** (this morning's build) and
+Every test, with its verdict: **[RESULTS.md](RESULTS.md)** (December 23), **[RESULTS-2026-12-24.md](RESULTS-2026-12-24.md)** (the build of that day's morning) and
 **[RESULTS-2026-12-24-evening.md](RESULTS-2026-12-24-evening.md)** (this one).
 
 ## What did not gain, or is not served
@@ -199,7 +199,7 @@ engine does what the recipe's does.
 
 ## How exactness was tested
 
-Points 1 to 5 were done for the build of this morning. For this one: the kernels of 0250 to 0257 again each against what it replaces (table in the evening's results); all new reading switches on the recipe's
+Points 1 to 5 were done for the build of the morning of December 24. For this one: the kernels of 0250 to 0257 again each against what it replaces (table in the evening's results); all new reading switches on the recipe's
 weights and again on Plus-Ten's, on against off, ten texts of 1,639 to 103,342 tokens, layer checksums equal on both Sparks; and the final engine with short prompts together: the ten long texts the same again,
 and 29 short texts sent together against the same ones sent one by one, 3,480 checksums equal. Reading 4-bit weights in 8 bits (0257) rounds, so there the reference is a software one: 585 comparisons, 0 different.
 
@@ -244,7 +244,7 @@ serves.
 ## Related
 
 [MiaAI-Lab's recipe](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks) · [dsv41-remote-engram-rdma](https://github.com/ProprietaryLegal/dsv41-remote-engram-rdma) (the same idea in our earlier vLLM build) ·
-[DGX sPLIce](https://github.com/ProprietaryLegal/DGX-sPLIce-DeepSeek-V4.1-Flash-2xDGX-Spark-2xRTX3090-drafter-x86-offload)
+[DGX sPLIce](https://github.com/ProprietaryLegal/DGX-sPLIce-DeepSeek-V4.1-Flash-2xDGX-Spark-2xRTX3090-drafter-x86-offload) (our build for the October model, 1017, retired November 5, 2026)
 
 ## Licence and credits
 

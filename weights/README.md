@@ -6,17 +6,18 @@ with [`sums/pack.sha256`](sums/pack.sha256). It was put together from three down
 
 | What | Where | Revision |
 |---|---|---|
-| The model, EXL3 2.8 bits a weight (routed experts 2.778 on average, each expert its own width; attention and shared experts 4 bits, 5 in three places) | [Plus-Ten/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw](https://huggingface.co/Plus-Ten/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw), MIT | `3953ff76ef9b44de9ec3006c05ede2810848dfc4` |
+| The model, EXL3 2.8 bits a weight (routed experts 2.778 on average, each expert its own width; attention and shared experts 4 bits, 5 in three places) | [Plus-Ten/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw](https://huggingface.co/Plus-Ten/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw), MIT | `f3c6ccf650b0b1deee83bec7fcfba70b22172e4f` |
 | Six small tensors of the Engram layers (629 MB), which that pack leaves out and the engine reads from the pack | files 1 and 14 of [Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw](https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw), MIT | `d6b31baf100cc5952ca854a1111f7bbf0bf7545f` |
 | The Engram tables | files 47 and 48 of [deepseek-ai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214), MIT; the recipe fetches and packs them | `1589ebaad349c28fa53ee02584ff0b48c1728522` |
 
-Nothing is converted: the six tensors are copied byte for byte.
+Nothing is converted: the six tensors are copied byte for byte. We took Plus-Ten's pack at `3953ff76ef9b44de9ec3006c05ede2810848dfc4`, a revision that is no longer on Hugging Face. The files used here have the
+same SHA-256 at the one above, checked on December 29, 2026.
 
 The same folder by hand, from the publishers:
 
 ```bash
 D=~/models/hf/DeepSeek-V4.1-Flash-1214-EXL3-plusten-2.8bpw; M=~/mia-two-files; X=~/engram-extra; mkdir -p $X
-hf download Plus-Ten/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw --revision 3953ff76ef9b44de9ec3006c05ede2810848dfc4 --local-dir $D \
+hf download Plus-Ten/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw --revision f3c6ccf650b0b1deee83bec7fcfba70b22172e4f --local-dir $D \
   --include 'model*' --include config.json --include 'tokenizer*' --include chat_template.jinja --include LICENSE --include README.md --include SHA256SUMS
 hf download Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw --revision d6b31baf100cc5952ca854a1111f7bbf0bf7545f --local-dir $M \
   --include model.safetensors.index.json --include model-00001-of-00041.safetensors --include model-00014-of-00041.safetensors
