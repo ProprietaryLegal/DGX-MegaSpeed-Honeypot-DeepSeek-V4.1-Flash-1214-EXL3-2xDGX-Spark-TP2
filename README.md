@@ -6,7 +6,7 @@ Built by [PLI Labs](https://proprietarylegal.com/labs.html) · [proprietarylegal
 
 DeepSeek-V4.1-Flash-1214 served from two NVIDIA DGX Sparks. The base is
 [MiaAI-Lab's two-Spark recipe](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks) v1.6.1 and its engine,
-[ashhart/TensorFold](https://github.com/ashhart/TensorFold) at `83b5b7f1`. This repository holds what we put on top: sixty-three engine patches, two recipe
+[ashhart/TensorFold](https://github.com/ashhart/TensorFold) at `83b5b7f1`. This repository holds what we put on top: sixty-three engine patches, three recipe
 settings, a service that lends a third machine's memory, the tests, and every result including what did not work. It holds no weights and no compiled
 code.
 
@@ -174,7 +174,8 @@ scripts/stop.sh
 - Nothing asks for a key: port 8888 is open to your network. `API_KEY=1` in `recipe/scripts/local.sh` makes one.
 - If `check.sh` does not find the cable, add the line `FABRIC_PEER=<the second Spark's address on it>` to `recipe/scripts/local.sh`. The recipe's README explains the link.
 - After the build DeepSeek's two table files (203 GB, `~/.cache/huggingface/hub/models--deepseek-ai--DeepSeek-V4.1-Flash-1214` on the first Spark) are not read any more and can be deleted.
-- `tests/check_patches.sh` applies all patches to the engine and compares the source tree; `tests/test_probe.sh` tests the check, `tests/test_copy_target.sh` the refusal above. None needs a Spark.
+- `tests/check_patches.sh` applies all patches to the engine and compares the source tree; `tests/test_probe.sh` tests the check, `tests/test_copy_target.sh` the refusal above,
+  `tests/test_recipe_patches.py` the second model id and the Engram message. None needs a Spark.
 - The first start of v1.6.1 writes prepared weights once: about 100 GiB on each Spark. Check the space first. Ours ran without them (`configure.sh --no-prepared`, which puts `TF_DSV41_PREPARED_WRITE=0` in `EXTRA_ENV`), so its starts take
   about 7 minutes instead of 2; nothing else changes.
 - CHECKED: all 199 engine patches apply in name order with `git apply`, the way the recipe's Dockerfile applies them, and give the tree our programs were built from, but for addresses, machine
@@ -219,7 +220,7 @@ serves.
 | | |
 |---|---|
 | [`patches/engine/`](patches/engine/README.md) | 0201 to 0263, with each one's switch and test |
-| [`patches/recipe/`](patches/recipe/) | three upstream pull requests under their author's name, two settings of ours, a second model id and a log fix |
+| [`patches/recipe/`](patches/recipe/) | three upstream pull requests under their author's name, two settings of ours; by [sambouli](https://github.com/sambouli) a second model id (`SERVED_ALIAS=name` in `recipe/scripts/local.sh`) and a true message when the Engram files are there already |
 | [`weights/`](weights/README.md) | which weights, how to put them together, one small script; no weights |
 | [`config/local.sh.example`](config/local.sh.example) | the settings of this build, two Sparks alone |
 | [`config/local.sh.benchmark`](config/local.sh.benchmark) | three more lines, only for a benchmark start |

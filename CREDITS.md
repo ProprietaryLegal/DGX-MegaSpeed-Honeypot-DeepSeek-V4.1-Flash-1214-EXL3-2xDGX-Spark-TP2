@@ -14,6 +14,8 @@ This build is a small layer on other people's work.
 - **[Archmonger](https://github.com/Archmonger)**: the idea of scoring a prompt's end through writing windows (0246).
 - **[hackenschere](https://github.com/hackenschere)**: pull requests #316 (a changed prompt resumes), #317 (one key selection for every length) and #318 (the context
   search kernel), carried here as the author wrote them. They bring the largest gains in our tables.
+- **[sambouli](https://github.com/sambouli)**: a second model id (`SERVED_ALIAS`, recipe patch 0007) and a true message when the Engram files are there already (0008), pull request
+  [#1](https://github.com/ProprietaryLegal/DGX-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2/pull/1).
 - **[npushkarev](https://github.com/npushkarev)**: the single-stream writing switches, the 8-bit expert kernels that now read our prompts, and the 8-bit Engram switch
   that our exact form follows in idea.
 - **[jayleaton](https://github.com/jayleaton)**: the wide form of the gate/up kernel in 0211 follows patch 0103 in

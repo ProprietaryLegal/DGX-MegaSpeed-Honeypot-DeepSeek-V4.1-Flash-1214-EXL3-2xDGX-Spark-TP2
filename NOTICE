@@ -32,6 +32,9 @@ DeepSeek-V4.1-Flash-1214-BeastLlama
 hackenschere
   patches/recipe/0001 to 0004 are the author's pull requests #317, #316 and #318 to that recipe, unchanged but for their place in the series.
 
+sambouli
+  patches/recipe/0007 and 0008 are the author's, given to this repository in its pull request #1, unchanged.
+
 United States Code, title 28 (2018 edition, supplement V), tools/uscode-2023-title28.txt.gz
   U.S. Government Publishing Office, https://www.govinfo.gov. A work of the United States Government, not subject to copyright (17 U.S.C. 105).
 
