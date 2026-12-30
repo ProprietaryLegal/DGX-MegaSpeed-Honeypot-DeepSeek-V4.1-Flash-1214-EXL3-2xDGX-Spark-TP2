@@ -10,7 +10,7 @@ DeepSeek-V4.1-Flash-1214 served from two NVIDIA DGX Sparks. The base is
 settings, a service that lends a third machine's memory, the tests, and every result including what did not work. It holds no weights and no compiled
 code.
 
-**DGX Megaspeed Honeypot** (`megaspeed-honeypot` on the benchmark; formerly Mega Speed Honeypot and DGX 2X AmPLIfy; old links lead here) is the name of our engine and settings only: the model is DeepSeek-V4.1-Flash-1214, unchanged by us, in
+**DGX Megaspeed Honeypot** (`megaspeed-honeypot` on the benchmark; formerly DGX 2X AmPLIfy; old links lead here) is the name of our engine and settings only: the model is DeepSeek-V4.1-Flash-1214, unchanged by us, in
 [Plus-Ten's EXL3 2.8-bit weights](https://huggingface.co/Plus-Ten/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw) ([put together](weights/README.md) with six small tensors of Mia-AiLab's; [the finished folder](https://huggingface.co/ProprietaryLegal/DGX-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2)). The form before it, on Mia-AiLab's
 2.9-bit weights, is commit `561f7a6b62`.
 
@@ -144,19 +144,21 @@ Every test, with its verdict: **[RESULTS.md](RESULTS.md)** (December 23), **[RES
 ## Building and running
 
 You need two DGX Sparks (128 GB each) joined by one QSFP cable, with IPv4 addresses on both ends of it, and on both of them DGX OS with driver 580 or newer, Docker with NVIDIA's
-container toolkit, and your user in the `docker` group. The first Spark logs in to the second without a password (`ssh-copy-id user@<second Spark>`). Free drive space: about 780 GB on
+container toolkit, and your user in the `docker` group. The first Spark logs in to the second without a password (use `ssh-copy-id` with the second Spark's SSH login). Free drive space: about 780 GB on
 the first Spark and 460 GB on the second (`--no-prepared`: 107 GB less on each). On the first Spark:
 
 ```bash
 git clone https://github.com/ProprietaryLegal/DGX-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2 megaspeed && cd megaspeed
-scripts/all.sh user@<second Spark>
+read -r -p 'SSH login for the second Spark (user@host): ' worker
+scripts/all.sh "$worker"
 ```
 
 That is everything: it ends with a running server at `http://<first Spark>:8888/v1`. It stops at the first thing that is missing and says what to do; run it again and it goes on from there. The same, step by step:
 
 ```bash
 scripts/fetch.sh                          # the recipe at its pinned commit, with both patch sets, into recipe/
-scripts/configure.sh user@<second Spark>  # writes recipe/scripts/local.sh from config/local.sh.example; look it over
+read -r -p 'SSH login for the second Spark (user@host): ' worker
+scripts/configure.sh "$worker"            # writes recipe/scripts/local.sh from config/local.sh.example; look it over
 scripts/check.sh                          # what is missing on either Spark; changes nothing
 scripts/download.sh                       # 407 GB, every file compared with weights/sums/
 scripts/build.sh                          # the recipe's prepare.sh: image from source, weights and tables to both Sparks, kernels
@@ -167,7 +169,7 @@ scripts/stop.sh
 
 `--dry-run` after fetch, configure, download, build, start, smoke or stop prints what it would do; `--help` says what each one is for.
 
-- **Run on two real Sparks** (driver 580.178.04, the only one we ran): fetch, configure, check, and the smoke test against our running server, which these scripts did not start. **Not run by us:** the
+- **Run on two real Sparks**: fetch, configure, check, and the smoke test against our running server, which these scripts did not start. **Not run by us:** the
   download, the image build on a Spark, and start and stop by these scripts.
 - **Run on two other Sparks** by [sambouli](https://github.com/sambouli), December 26, 2026, same driver, with `--no-prepared`
   ([report](https://github.com/ProprietaryLegal/DGX-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2/pull/2)): configure, check, download, build, start, smoke test and stop in that order, none failed.
